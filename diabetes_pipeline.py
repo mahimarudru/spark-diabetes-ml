@@ -4,7 +4,16 @@ ASSIGNMENT 3: MACHINE LEARNING PIPELINE USING SPARK MLLIB
 Title: Healthcare Disease Prediction Using Apache Spark MLlib
 Dataset: Pima Indians Diabetes Dataset
 ==============================================================================
-"""
+
+DATASET SOURCE (Pima Indians Diabetes Dataset):
+  Kaggle  : https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
+  UCI ML  : https://archive.ics.uci.edu/dataset/34/diabetes
+  Direct  : https://raw.githubusercontent.com/plotly/datasets/master/diabetes.csv
+
+The dataset is automatically downloaded when the script runs.
+Alternatively, download diabetes.csv manually from either link above
+and place it in the same folder as this script.
+=============================================================================="""
 
 import os
 import sys
@@ -56,9 +65,12 @@ print("─" * 70)
 
 DATASET_PATH = "diabetes.csv"
 
-# If the CSV is not present, download it inline via urllib
+# If the CSV is not present, auto-download it
+# Source: https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
+# Mirror: https://raw.githubusercontent.com/plotly/datasets/master/diabetes.csv
 if not os.path.exists(DATASET_PATH):
-    print("  Dataset not found locally — downloading from OpenML …")
+    print("  Dataset not found locally — downloading …")
+    print("  Source: https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database")
     import urllib.request
     URL = (
         "https://raw.githubusercontent.com/plotly/datasets/master/"
